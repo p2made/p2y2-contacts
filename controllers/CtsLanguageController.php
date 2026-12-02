@@ -10,16 +10,16 @@
 
 namespace p2m\contacts\controllers;
 
+use Yii;
 use p2m\contacts\models\CtsLanguage;
 use p2m\contacts\models\CtsLanguageSearch;
-use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
 /**
  * CtsLanguageController implements the CRUD actions for CtsLanguage model.
  */
-class CtsLanguageController extends Controller
+class CtsLanguageController extends CtsPreviewController
 {
 	/**
 	 * @inheritDoc

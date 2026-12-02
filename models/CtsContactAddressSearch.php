@@ -12,7 +12,7 @@ namespace p2m\contacts\models;
 
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use common\models\CtsContactAddress;
+use p2m\contacts\models\CtsContactAddress;
 
 /**
  * CtsContactAddressSearch represents the model behind the

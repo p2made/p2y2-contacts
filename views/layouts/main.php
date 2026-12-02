@@ -1,84 +1,37 @@
 <?php
-
+use yii\helpers\Html;
+use yii\bootstrap5\BootstrapAsset;
+use yii\bootstrap5\Breadcrumbs;
+use yii\web\YiiAsset;
 /** @var \yii\web\View $this */
 /** @var string $content */
-
-use common\widgets\Alert;
-use frontend\assets\AppAsset;
-use yii\bootstrap5\Breadcrumbs;
-use yii\bootstrap5\Html;
-use yii\bootstrap5\Nav;
-use yii\bootstrap5\NavBar;
-
-AppAsset::register($this);
+BootstrapAsset::register($this);
+YiiAsset::register($this);
+$this->beginPage();
 ?>
-<?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>" class="h-100">
+<html lang="<?= Html::encode(Yii::$app->language) ?>">
 <head>
-	<meta charset="<?= Yii::$app->charset ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta charset="<?= Html::encode(Yii::$app->charset) ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php $this->registerCsrfMetaTags() ?>
 	<title><?= Html::encode($this->title) ?></title>
 	<?php $this->head() ?>
 </head>
-<body class="d-flex flex-column h-100">
+<body>
 <?php $this->beginBody() ?>
-
-<header>
-	<?php
-	NavBar::begin([
-		'brandLabel' => Yii::$app->name,
-		'brandUrl' => Yii::$app->homeUrl,
-		'options' => [
-			'class' => 'navbar navbar-expand-md navbar-dark bg-dark fixed-top',
-		],
-	]);
-	$menuItems = [
-		['label' => 'Home', 'url' => ['/site/index']],
-		['label' => 'About', 'url' => ['/site/about']],
-		['label' => 'Contact', 'url' => ['/site/contact']],
-	];
-	if (Yii::$app->user->isGuest) {
-		$menuItems[] = ['label' => 'Signup', 'url' => ['/site/signup']];
-	}
-
-	echo Nav::widget([
-		'options' => ['class' => 'navbar-nav me-auto mb-2 mb-md-0'],
-		'items' => $menuItems,
-	]);
-	if (Yii::$app->user->isGuest) {
-		echo Html::tag('div',Html::a('Login',['/site/login'],['class' => ['btn btn-link login text-decoration-none']]),['class' => ['d-flex']]);
-	} else {
-		echo Html::beginForm(['/site/logout'], 'post', ['class' => 'd-flex'])
-			. Html::submitButton(
-				'Logout (' . Yii::$app->user->identity->username . ')',
-				['class' => 'btn btn-link logout text-decoration-none']
-			)
-			. Html::endForm();
-	}
-	NavBar::end();
-	?>
-</header>
-
-<main role="main" class="flex-shrink-0">
+<nav class="navbar navbar-dark bg-dark mb-4">
 	<div class="container">
-		<?= Breadcrumbs::widget([
-			'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
-		]) ?>
-		<?= Alert::widget() ?>
-		<?= $content ?>
+		<?= Html::a(Html::encode(Yii::$app->name), ['/site/index'], ['class' => 'navbar-brand']) ?>
+		<?= Html::a(Yii::t('p2m/cts', 'Contacts'), ['/contact/index'], ['class' => 'btn btn-outline-light']) ?>
 	</div>
+</nav>
+<main class="container pb-5">
+	<p class="text-muted"><?= Html::encode(Yii::t('p2m/cts', 'Development preview — not a production contact-management interface.')) ?></p>
+	<?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs'] ?? []]) ?>
+	<?= $content ?>
 </main>
-
-<footer class="footer mt-auto py-3 text-muted">
-	<div class="container">
-		<p class="float-start">&copy; <?= Html::encode(Yii::$app->name) ?> <?= date('Y') ?></p>
-		<p class="float-end"><?= Yii::powered() ?></p>
-	</div>
-</footer>
-
 <?php $this->endBody() ?>
 </body>
 </html>
-<?php $this->endPage();
+<?php $this->endPage() ?>

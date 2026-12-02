@@ -12,7 +12,7 @@ namespace p2m\contacts\models;
 
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use common\models\CtsChannelType;
+use p2m\contacts\models\CtsChannelType;
 
 /**
  * CtsChannelTypeSearch represents the model behind the

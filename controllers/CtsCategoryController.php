@@ -10,16 +10,16 @@
 
 namespace p2m\contacts\controllers;
 
+use Yii;
 use p2m\contacts\models\CtsCategory;
 use p2m\contacts\models\CtsCategorySearch;
-use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
 /**
  * CtsCategoryController implements the CRUD actions for CtsCategory model.
  */
-class CtsCategoryController extends Controller
+class CtsCategoryController extends CtsPreviewController
 {
 	/**
 	 * @inheritDoc

@@ -245,9 +245,26 @@ schema change. Investigate failures rather than rerunning or dropping blindly.
 After reviewing this schema and applying the migrations, generate starter models
 for `<prefix>cts_*` in `p2m\contacts\models` (or generate base models separately
 if following the host's base/subclass pattern). Enable Gii's i18n generation with
-message category **`p2m/cts`**. Generate CRUD into the local development application
-first; there is not yet a package Module/controller configuration to install.
-Composite-key junction CRUD and relation dropdowns need manual review.
+message category **`p2m/cts`**. Starter package CRUD now has an optional development
+configuration in `config/contacts.php`; see the README for activation. The generated
+forms still use raw IDs, not friendly relation dropdowns. Composite-key junction
+CRUD and production integration need manual review.
+
+### 🛡️ Validation is layered
+
+Yii validators give useful field errors before a write. Database foreign keys,
+unique keys, required columns and CHECK constraints remain the final protection
+for all writers, including imports and direct SQL. One does not replace the other.
+Generated models do not yet implement every rule described in this dictionary.
+In particular, place cycles/country consistency, kind-specific constraints,
+relationship dates, channel syntax and audit behaviours require further work.
+Until then, invalid generated-form submissions can still raise database errors.
+
+ISO existence validators use the dependency's public read-only lookup API. Its
+models are not ActiveRecords: the `iso6393`, `countryCode` and `languageCode`
+getters return ISO records directly, not ActiveQuery relations. Do not use
+`with()` or `joinWith()` for these getters. Normal contacts-to-contacts relations
+remain standard ActiveRecord relations.
 
 ## 🧪 Fixtures and reference material
 

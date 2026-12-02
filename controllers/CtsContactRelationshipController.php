@@ -10,16 +10,16 @@
 
 namespace p2m\contacts\controllers;
 
+use Yii;
 use p2m\contacts\models\CtsContactRelationship;
 use p2m\contacts\models\CtsContactRelationshipSearch;
-use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
 /**
  * CtsContactRelationshipController implements the CRUD actions for CtsContactRelationship model.
  */
-class CtsContactRelationshipController extends Controller
+class CtsContactRelationshipController extends CtsPreviewController
 {
 	/**
 	 * @inheritDoc

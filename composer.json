@@ -21,6 +21,7 @@
 	"minimum-stability": "dev",
 	"prefer-stable" : true,
 	"require": {
+		"yiisoft/yii2-bootstrap5": "^2.0",
 		"p2made/p2y2-things": "dev-5.0-dev",
 		"p2made/p2y2-iso-tables": "dev-main"
 	},

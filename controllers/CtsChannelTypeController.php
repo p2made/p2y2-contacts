@@ -10,16 +10,16 @@
 
 namespace p2m\contacts\controllers;
 
+use Yii;
 use p2m\contacts\models\CtsChannelType;
 use p2m\contacts\models\CtsChannelTypeSearch;
-use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
 /**
  * CtsChannelTypeController implements the CRUD actions for CtsChannelType model.
  */
-class CtsChannelTypeController extends Controller
+class CtsChannelTypeController extends CtsPreviewController
 {
 	/**
 	 * @inheritDoc

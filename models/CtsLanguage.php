@@ -11,6 +11,8 @@
 namespace p2m\contacts\models;
 
 use Yii;
+use p2m\iso\models\IsoLanguage;
+use p2m\contacts\components\IsoCodeValidator;
 
 /**
  * This is the model class for table "{{%cts_language}}".
@@ -56,7 +58,7 @@ class CtsLanguage extends \yii\db\ActiveRecord
 			[['iso639_3'], 'string', 'max' => 3],
 			[['code'], 'unique'],
 			[['iso639_3'], 'unique'],
-			[['iso639_3'], 'exist', 'skipOnError' => true, 'targetClass' => IsoLanguage::class, 'targetAttribute' => ['iso639_3' => 'iso639_3']],
+			[['iso639_3'], IsoCodeValidator::class, 'referenceClass' => IsoLanguage::class],
 		];
 	}
 
@@ -90,11 +92,11 @@ class CtsLanguage extends \yii\db\ActiveRecord
 	/**
 	 * Gets query for [[Iso6393]].
 	 *
-	 * @return \yii\db\ActiveQuery|IsoLanguageQuery
+	 * @return IsoLanguage|null Read-only ISO record; not an ActiveRecord relation.
 	 */
 	public function getIso6393()
 	{
-		return $this->hasOne(IsoLanguage::class, ['iso639_3' => 'iso639_3']);
+		return $this->iso639_3 === null ? null : IsoLanguage::findOne($this->iso639_3);
 	}
 
 	/**

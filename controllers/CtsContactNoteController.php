@@ -10,16 +10,16 @@
 
 namespace p2m\contacts\controllers;
 
+use Yii;
 use p2m\contacts\models\CtsContactNote;
 use p2m\contacts\models\CtsContactNoteSearch;
-use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
 /**
  * CtsContactNoteController implements the CRUD actions for CtsContactNote model.
  */
-class CtsContactNoteController extends Controller
+class CtsContactNoteController extends CtsPreviewController
 {
 	/**
 	 * @inheritDoc

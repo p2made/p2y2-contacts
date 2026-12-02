@@ -11,6 +11,8 @@
 namespace p2m\contacts\models;
 
 use Yii;
+use p2m\iso\models\IsoCountry;
+use p2m\contacts\components\IsoCodeValidator;
 
 /**
  * This is the model class for table "{{%cts_place}}".
@@ -55,7 +57,7 @@ class CtsPlace extends \yii\db\ActiveRecord
 			[['kind'], 'string', 'max' => 16],
 			[['country_code'], 'string', 'max' => 2],
 			[['parent_id'], 'exist', 'skipOnError' => true, 'targetClass' => CtsPlace::class, 'targetAttribute' => ['parent_id' => 'id']],
-			[['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => IsoCountry::class, 'targetAttribute' => ['country_code' => 'alpha_2']],
+			[['country_code'], IsoCodeValidator::class, 'referenceClass' => IsoCountry::class],
 		];
 	}
 
@@ -78,11 +80,11 @@ class CtsPlace extends \yii\db\ActiveRecord
 	/**
 	 * Gets query for [[CountryCode]].
 	 *
-	 * @return \yii\db\ActiveQuery|IsoCountryQuery
+	 * @return IsoCountry|null Read-only ISO record; not an ActiveRecord relation.
 	 */
 	public function getCountryCode()
 	{
-		return $this->hasOne(IsoCountry::class, ['alpha_2' => 'country_code']);
+		return $this->country_code === null ? null : IsoCountry::findOne($this->country_code);
 	}
 
 	/**
