@@ -8,6 +8,47 @@ See [🗂️ the data dictionary](docs/data.md) for tables, extension boundaries
 ISO prerequisites, migration commands and Gii guidance. UI message category:
 `p2m/cts`.
 
+## 📦 Installation
+
+Composer automatically installs the following dependencies:
+
+* [p2y2-things](https://github.com/p2made/p2y2-things) (required by most p2y2 packages)
+* [p2y2-iso-tables](https://github.com/p2made/p2y2-iso-tables)
+
+From the Yii application directory, run:
+
+```sh
+composer require p2made/p2y2-contacts dev-0.1-dev
+```
+
+
+
+Alternatively, add the package to the `require` section of `composer.json`:
+
+```json
+        "p2made/p2y2-contacts": "dev-0.1-dev"
+```
+
+Then run:
+
+```sh
+composer update
+```
+
+The contacts package includes a schema migration. First apply the ISO schema and reference-data migrations:
+
+```sh
+php yii migrate --migrationPath=@vendor/p2made/p2y2-iso-tables/migrations
+```
+
+Then run the migration for `p2y2-contacts`:
+
+```sh
+php yii migrate --migrationPath=@vendor/p2made/p2y2-contacts/migrations
+```
+
+Both packages must use the same database connection and table prefix. Yii skips migrations already recorded as applied, so the ISO command can safely be repeated.
+
 ## 🧪 Migration smoke test
 
 Run with PHP, PDO SQLite and an existing Yii2 application's Composer dependencies:
@@ -47,3 +88,17 @@ php tests/preview-smoke.php --production
 These render 25 pages with an empty in-memory database, test twelve missing-record
 paths and ISO lookup validation, and check that production denies all preview
 controllers. They do not test browser JavaScript, MySQL or production permissions.
+
+## ☕️ Buy me a coffee
+
+If my work helps you earn a living, saves you time on a paid project, or becomes part of something you sell, please consider [💛 buying me a coffee](https://buymeacoffee.com/p_squared).
+
+It’s a small way to give something back and help me keep useful bits coming. No obligation — I’m glad the work is useful to you.
+
+Over the years, I’ve had lovely messages from people using my work in projects far bigger than my own. It’s a pleasure to know these useful bits find a life beyond what I built them for.
+
+## 📜 Version history
+
+* **2026-12-02** - 0.1-dev
+	-
+
