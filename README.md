@@ -8,6 +8,10 @@ See [🗂️ the data dictionary](docs/data.md) for tables, extension boundaries
 ISO prerequisites, migration commands and Gii guidance. UI message category:
 `p2m/cts`.
 
+See [🎭 demo data and loading](docs/demo.md) for the optional fictitious dataset,
+development-only console loader and isolated safeguard tests. Installation never
+loads demo contacts automatically.
+
 ## 📦 Installation
 
 Composer automatically installs the following dependencies:

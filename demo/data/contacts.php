@@ -1,7 +1,7 @@
 <?php
 /**
  * Fictitious demo data. Not installation data and not real contact information.
- * Fixture references are symbolic keys resolved by the future demo loader.
+ * Fixture references are symbolic keys resolved by the optional demo loader.
  * Based on the local SQL sample; the SQL file is not used at runtime.
  */
 return [

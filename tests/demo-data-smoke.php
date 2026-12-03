@@ -10,20 +10,7 @@ require dirname($autoload) . '/yiisoft/yii2/Yii.php';
 $loader->addPsr4('p2m\\contacts\\', dirname(__DIR__));
 require dirname(__DIR__) . '/migrations/m261202_120000_create_contacts_tables.php';
 $data = require dirname(__DIR__) . '/demo/data/contacts.php';
-$groups = [
-	'languages' => ['cts_language', []],
-	'places' => ['cts_place', ['parent' => ['places', 'parent_id']]],
-	'channel_types' => ['cts_channel_type', []],
-	'categories' => ['cts_category', []],
-	'relationship_types' => ['cts_relationship_type', []],
-	'contacts' => ['cts_contact', ['primary_language' => ['languages', 'primary_language_id'], 'place' => ['places', 'place_id']]],
-	'contact_categories' => ['cts_contact_category', ['contact' => ['contacts', 'contact_id'], 'category' => ['categories', 'category_id']]],
-	'addresses' => ['cts_contact_address', ['contact' => ['contacts', 'contact_id'], 'place' => ['places', 'place_id']]],
-	'channels' => ['cts_contact_channel', ['contact' => ['contacts', 'contact_id'], 'type' => ['channel_types', 'channel_type_id']]],
-	'names' => ['cts_contact_name', ['contact' => ['contacts', 'contact_id']]],
-	'relationships' => ['cts_contact_relationship', ['contact' => ['contacts', 'contact_id'], 'related_contact' => ['contacts', 'related_contact_id'], 'type' => ['relationship_types', 'relationship_type_id']]],
-	'notes' => ['cts_contact_note', ['contact' => ['contacts', 'contact_id']]],
-];
+$groups = \p2m\contacts\demo\DemoDataLoader::groups();
 if (array_keys($data) !== array_keys($groups)) {
 	throw new \RuntimeException('Unexpected dataset sections or order.');
 }
