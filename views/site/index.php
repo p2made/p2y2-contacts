@@ -19,8 +19,14 @@ $sections = [
 ?>
 <h1><?= Html::encode($this->title) ?></h1>
 <p><?= Html::encode(Yii::t('p2m/cts', 'Starter CRUD screens for testing the data structure. Foreign-key fields currently accept IDs; friendly selectors and complete business validation are still to come.')) ?></p>
-<div class="list-group">
+
+<div class="row g-3">
 	<?php foreach ($sections as $route => $label): ?>
-		<?= Html::a(Html::encode($label), ['/' . $route . '/index'], ['class' => 'list-group-item list-group-item-action']) ?>
-	<?php endforeach ?>
+		<div class="col-md-6 col-lg-4 d-grid gap-2">
+			<?= Html::a(
+				$label, ['/' . $route . '/index'],
+				['class' => 'btn btn-outline-primary']
+			) ?>
+		</div>
+	<?php endforeach; ?>
 </div>
