@@ -46,24 +46,27 @@ require dirname(__DIR__) . '/migrations/m261202_120000_create_contacts_tables.ph
 ob_start();
 (new m261202_120000_create_contacts_tables(['db' => $app->db]))->safeUp();
 ob_end_clean();
-foreach (array_keys($config['controllerMap']) as $id) {
-	if ($id === 'contacts') { continue; } // Integrated workspace has its own populated tests.
-	foreach ($id === 'site' ? ['index'] : ['index', 'create'] as $action) {
-		$output = $app->runAction($id . '/' . $action);
-		if (!is_string($output) || !str_contains($output, '<html')) {
-			throw new \RuntimeException('Failed to render ' . $id . '/' . $action);
-		}
-	}
-	if ($id !== 'site') {
-		try {
-			$app->runAction($id . '/view', ['id' => 999, 'contact_id' => 999, 'category_id' => 999]);
-			throw new \RuntimeException('Missing record accepted: ' . $id);
-		} catch (\yii\web\NotFoundHttpException $exception) {
-			// Tests the translated 404 paths as well as controller mapping.
-		}
+$routes = ['site/index', 'contacts/index', 'contacts/create'];
+foreach (['categories', 'channel-types', 'languages', 'places'] as $list) {
+	$routes[] = 'contacts/' . $list;
+	$routes[] = ['contacts/' . $list, ['new' => 1]];
+}
+foreach ($routes as $route) {
+	[$action, $params] = is_array($route) ? $route : [$route, []];
+	$output = $app->runAction($action, $params);
+	if (!is_string($output) || !str_contains($output, '<html')) {
+		throw new \RuntimeException('Failed to render ' . $action);
 	}
 }
-$language = new \p2m\contacts\models\CtsLanguage(['code' => 'demo', 'name' => 'Demo', 'iso639_3' => 'eng']);
+foreach (['view', 'edit', 'categories', 'channel-types', 'languages', 'places'] as $action) {
+	try {
+		$app->runAction('contacts/' . $action, ['id' => 999]);
+		throw new \RuntimeException('Missing record accepted: ' . $action);
+	} catch (\yii\web\NotFoundHttpException $exception) {
+		// Each current record route must reject a missing ID.
+	}
+}
+$language = new \p2m\contacts\models\ContactsLanguage(['code' => 'demo', 'name' => 'Demo', 'iso639_3' => 'eng']);
 if (!$language->validate(['iso639_3']) || $language->iso6393->iso639_3 !== 'eng') {
 	throw new \RuntimeException('Valid ISO language lookup failed.');
 }
@@ -71,7 +74,7 @@ $language->iso639_3 = 'zzz';
 if ($language->validate(['iso639_3'])) {
 	throw new \RuntimeException('Invalid ISO language accepted.');
 }
-$place = new \p2m\contacts\models\CtsPlace(['name' => 'Demo', 'country_code' => 'AU']);
+$place = new \p2m\contacts\models\ContactsPlace(['name' => 'Demo', 'country_code' => 'AU']);
 if (!$place->validate(['country_code']) || $place->countryCode->alpha_2 !== 'AU') {
 	throw new \RuntimeException('Valid ISO country lookup failed.');
 }
@@ -79,4 +82,4 @@ $place->country_code = 'ZZ';
 if ($place->validate(['country_code'])) {
 	throw new \RuntimeException('Invalid ISO country accepted.');
 }
-echo "PASS: 25 rendered pages, 12 missing-record paths and public ISO lookups.\n";
+echo "PASS: 11 rendered pages, 6 missing-record paths and public ISO lookups.\n";

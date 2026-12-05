@@ -26,7 +26,7 @@ Production integration replaces/removes the **demo configuration**. It does not 
     ],
 ```
 
-Use the host's layout, authentication and `p2m/cts` message-source registration. Register the permission and assign it through the host's authorization system. The controller denies guests and users without that permission by default. For a different authorization system, subclass and override `canManageContacts()` with an explicit host policy. Do not use `CtsContactsPreviewController` in production: it intentionally permits local development access without login.
+Use the host's layout, authentication and `p2m/cts` message-source registration. Register the permission and assign it through the host's authorization system. The controller denies guests and users without that permission by default. For a different authorization system, subclass and override `canManageContacts()` with an explicit host policy. Do not use `ContactsPreviewController` in production: it intentionally permits local development access without login.
 
 All code paths in this initial controller expose the entire contacts directory to the configured management permission. There is no per-contact ownership or tenant isolation. A multi-tenant host must supply scoped queries and authorization before using this controller; simply changing the view does not isolate data.
 

@@ -74,7 +74,7 @@ The integrated [👥 contacts workspace](docs/ui.md) is at `/contacts`: a search
 
 Merge `config/contacts.php` into a **development** web application's configuration when selecting the contacts preview. It maps the package controllers and views, uses a package-owned Bootstrap 5 layout and registers `p2m/cts` messages. It replaces the host's `site` controller and disables the host theme for that preview.
 
-Open `/contacts` for links to all twelve CRUD sections. Controller routes include `/contact/index`, `/contact-channel/index`, `/language/index` and `/place/index`. The host's usual pretty-URL rewrite setup is required. No demo records are imported.
+Open `/contacts` for the contacts workspace and its validation-list footer. Routes include `/contacts/categories`, `/contacts/channel-types`, `/contacts/languages` and `/contacts/places`. The preview landing page is `/site/index`. The host's usual pretty-URL rewrite setup is required. No demo records are imported.
 
 Every preview controller rejects requests unless `YII_ENV_DEV` is true. That is not an authentication system: keep the development site private. Production hosts must implement explicit access control rather than enabling this preview there. Generated forms still accept raw foreign-key IDs and audit values.
 
@@ -85,7 +85,7 @@ php tests/preview-smoke.php
 php tests/preview-smoke.php --production
 ```
 
-These render 25 pages with an empty in-memory database, test twelve missing-record paths and ISO lookup validation, and check that production denies all preview controllers. They do not test browser JavaScript, MySQL or production permissions.
+These render 11 pages with an empty in-memory database, test six missing-record paths and ISO lookup validation, and check that production denies all preview controllers. They do not test browser JavaScript, MySQL or production permissions.
 
 ## ☕️ Buy me a coffee
 

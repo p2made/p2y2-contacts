@@ -93,7 +93,7 @@ $nameKinds = [
 				<?php if ($group === 'channels'):
 					$url = null;
 					$type = null;
-					foreach ($lookups['channel-types'] as $candidate) {
+					foreach ($lookups['channelTypes'] as $candidate) {
 						if ($candidate->id == $row['channel_type_id']) {
 							$type = $candidate;
 							break;
@@ -113,7 +113,7 @@ $nameKinds = [
 					}
 				?>
 				<div class="small text-muted">
-					<?= $e(($maps['channel-types'][$row['channel_type_id']] ?? '') . ($row['label'] ? ' · ' . $row['label'] : '')) ?>
+					<?= $e(($maps['channelTypes'][$row['channel_type_id']] ?? '') . ($row['label'] ? ' · ' . $row['label'] : '')) ?>
 				</div>
 				<?php $linkText = $e($row['display_value'] ?: $row['value']); ?>
 				<?= $url

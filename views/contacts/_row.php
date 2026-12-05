@@ -35,7 +35,7 @@ $field = static function ($name, $label, $choices = null, $type = 'text', $defau
 		<?= $field('kind', Yii::t('p2m/cts', 'Name kind'), ['alias' => Yii::t('p2m/cts', 'Alias'), 'native' => Yii::t('p2m/cts', 'Native'), 'translation' => Yii::t('p2m/cts', 'Translation'), 'transliteration' => Yii::t('p2m/cts', 'Transliteration'), 'former' => Yii::t('p2m/cts', 'Former')], 'text', 'alias') ?>
 		<?= $field('language_code', Yii::t('p2m/cts', 'ISO language code (optional, e.g. jpn)')) ?>
 	<?php elseif ($group === 'channels'): ?>
-		<?= $field('channel_type_id', Yii::t('p2m/cts', 'Type'), ['' => Yii::t('p2m/cts', 'Select…')] + $items['channel-types']) ?>
+		<?= $field('channel_type_id', Yii::t('p2m/cts', 'Type'), ['' => Yii::t('p2m/cts', 'Select…')] + $items['channelTypes']) ?>
 		<?= $field('value', Yii::t('p2m/cts', 'Address, URL or identifier')) ?>
 		<?= $field('display_value', Yii::t('p2m/cts', 'Display text (optional)')) ?>
 		<?= $field('label', Yii::t('p2m/cts', 'Label (e.g. Work)')) ?>

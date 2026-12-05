@@ -2,14 +2,14 @@
 
 namespace p2m\contacts\components;
 
-use p2m\contacts\models\CtsCategory;
-use p2m\contacts\models\CtsContactCategory;
+use p2m\contacts\models\ContactsCategory;
+use p2m\contacts\models\ContactsContactCategory;
 use Yii;
 
 /** Whitelisted, revision-checked writes for the category validation list. */
 class CategoryEditor
 {
-	public static function revision(CtsCategory $model): string
+	public static function revision(ContactsCategory $model): string
 	{
 		$attributes = $model->attributes;
 		if ($attributes['is_active'] !== null) {
@@ -22,9 +22,9 @@ class CategoryEditor
 		return hash('sha256', json_encode($attributes));
 	}
 
-	public static function write(CtsCategory $model, array $input, bool $delete = false): bool
+	public static function write(ContactsCategory $model, array $input, bool $delete = false): bool
 	{
-		$db = CtsCategory::getDb();
+		$db = ContactsCategory::getDb();
 		$transaction = $db->beginTransaction();
 		try {
 			if (!$model->isNewRecord) {
@@ -32,7 +32,7 @@ class CategoryEditor
 					$db->createCommand('SELECT id FROM ' . $db->quoteSql('{{%cts_category}}')
 						. ' WHERE id=:id FOR UPDATE', [':id' => $model->id])->queryScalar();
 				}
-				$current = CtsCategory::findOne($model->id);
+				$current = ContactsCategory::findOne($model->id);
 				if (!$current || !is_string($input['revision'] ?? null)
 					|| !hash_equals(self::revision($current), $input['revision'])) {
 					$model->addError('name', Yii::t('p2m/cts', 'This category changed. Reload before trying again.'));
@@ -41,7 +41,7 @@ class CategoryEditor
 				}
 			}
 			if ($delete) {
-				if (CtsContactCategory::find()->where(['category_id' => $model->id])->exists()) {
+				if (ContactsContactCategory::find()->where(['category_id' => $model->id])->exists()) {
 					$model->addError('name', Yii::t('p2m/cts', 'This category is in use. Deactivate it instead.'));
 				} elseif ($model->delete() !== false) {
 					$transaction->commit();

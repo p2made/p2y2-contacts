@@ -3,20 +3,20 @@
 namespace p2m\contacts\components;
 
 use Yii;
-use p2m\contacts\models\CtsContact;
-use p2m\contacts\models\CtsContactName;
-use p2m\contacts\models\CtsContactChannel;
-use p2m\contacts\models\CtsContactAddress;
-use p2m\contacts\models\CtsContactNote;
-use p2m\contacts\models\CtsContactRelationship;
-use p2m\contacts\models\CtsContactCategory;
-use p2m\contacts\models\CtsCategory;
-use p2m\contacts\models\CtsChannelType;
+use p2m\contacts\models\ContactsContact;
+use p2m\contacts\models\ContactsContactName;
+use p2m\contacts\models\ContactsContactChannel;
+use p2m\contacts\models\ContactsContactAddress;
+use p2m\contacts\models\ContactsContactNote;
+use p2m\contacts\models\ContactsContactRelationship;
+use p2m\contacts\models\ContactsContactCategory;
+use p2m\contacts\models\ContactsCategory;
+use p2m\contacts\models\ContactsChannelType;
 
 /** Transactional editor for a contact and its owned repeatable records. */
 class ContactEditor
 {
-	public CtsContact $contact;
+	public ContactsContact $contact;
 	public array $rows = [];
 	public array $categories = [];
 	public array $errors = [];
@@ -26,15 +26,15 @@ class ContactEditor
 	public static function sections(): array
 	{
 		return [
-			'names' => [CtsContactName::class, ['name', 'kind', 'language_code', 'sort_order']],
-			'channels' => [CtsContactChannel::class, ['channel_type_id', 'value', 'display_value', 'label', 'is_active', 'sort_order', 'notes']],
-			'addresses' => [CtsContactAddress::class, ['label', 'address', 'place_id', 'postal_code', 'is_active', 'sort_order']],
-			'notes' => [CtsContactNote::class, ['body']],
-			'relationships' => [CtsContactRelationship::class, ['related_contact_id', 'relationship_type_id', 'role_title', 'started_on', 'ended_on', 'notes']],
+			'names' => [ContactsContactName::class, ['name', 'kind', 'language_code', 'sort_order']],
+			'channels' => [ContactsContactChannel::class, ['channel_type_id', 'value', 'display_value', 'label', 'is_active', 'sort_order', 'notes']],
+			'addresses' => [ContactsContactAddress::class, ['label', 'address', 'place_id', 'postal_code', 'is_active', 'sort_order']],
+			'notes' => [ContactsContactNote::class, ['body']],
+			'relationships' => [ContactsContactRelationship::class, ['related_contact_id', 'relationship_type_id', 'role_title', 'started_on', 'ended_on', 'notes']],
 		];
 	}
 
-	public function __construct(CtsContact $contact)
+	public function __construct(ContactsContact $contact)
 	{
 		$this->contact = $contact;
 		$this->new = $contact->isNewRecord;
@@ -42,7 +42,7 @@ class ContactEditor
 			$order = in_array('sort_order', $fields, true) ? ['sort_order' => SORT_ASC, 'id' => SORT_ASC] : ['id' => SORT_ASC];
 			$this->rows[$group] = $this->new ? [] : $class::find()->where(['contact_id' => $contact->id])->orderBy($order)->asArray()->all();
 		}
-		$this->categories = $this->new ? [] : CtsContactCategory::find()->select('category_id')->where(['contact_id' => $contact->id])->column();
+		$this->categories = $this->new ? [] : ContactsContactCategory::find()->select('category_id')->where(['contact_id' => $contact->id])->column();
 		$this->revision = $this->fingerprint();
 	}
 
@@ -52,12 +52,12 @@ class ContactEditor
 		if ($this->new) {
 			return '';
 		}
-		$contact = CtsContact::findOne($this->contact->id);
+		$contact = ContactsContact::findOne($this->contact->id);
 		$state = [$contact ? $contact->attributes : null];
 		foreach (self::sections() as [$class]) {
 			$state[] = $class::find()->where(['contact_id' => $this->contact->id])->orderBy(['id' => SORT_ASC])->asArray()->all();
 		}
-		$state[] = CtsContactCategory::find()->where(['contact_id' => $this->contact->id])->orderBy(['category_id' => SORT_ASC])->asArray()->all();
+		$state[] = ContactsContactCategory::find()->where(['contact_id' => $this->contact->id])->orderBy(['category_id' => SORT_ASC])->asArray()->all();
 		return hash('sha256', json_encode($state, JSON_THROW_ON_ERROR));
 	}
 
@@ -123,13 +123,13 @@ class ContactEditor
 		if (!in_array((string) $this->contact->is_active, ['0', '1'], true)) {
 			$this->error(Yii::t('p2m/cts', 'Select a valid active status.'));
 		}
-		if (count(CtsCategory::find()->where(['id' => $this->categories])->column()) !== count($this->categories)) {
+		if (count(ContactsCategory::find()->where(['id' => $this->categories])->column()) !== count($this->categories)) {
 			$this->error(Yii::t('p2m/cts', 'A selected category no longer exists.'));
 		}
 		if ($this->errors) {
 			return false;
 		}
-		$db = CtsContact::getDb();
+		$db = ContactsContact::getDb();
 		$transaction = $db->beginTransaction();
 		$oldAttributes = $this->contact->oldAttributes;
 		try {
@@ -200,7 +200,7 @@ class ContactEditor
 				$this->restore($oldAttributes);
 				return false;
 			}
-			CtsContactCategory::deleteAll(['contact_id' => $this->contact->id]);
+			ContactsContactCategory::deleteAll(['contact_id' => $this->contact->id]);
 			foreach ($this->categories as $id) {
 				$db->createCommand()->insert('{{%cts_contact_category}}', ['contact_id' => $this->contact->id, 'category_id' => $id])->execute();
 			}
@@ -247,7 +247,7 @@ class ContactEditor
 			$model->addError('is_active', Yii::t('p2m/cts', 'Select a valid active status.'));
 		}
 		if ($group === 'channels' && !$model->hasErrors('channel_type_id')) {
-			$type = CtsChannelType::findOne($model->channel_type_id);
+			$type = ContactsChannelType::findOne($model->channel_type_id);
 			if ($type && $type->value_kind === 'url' && !(new \yii\validators\UrlValidator(['validSchemes' => ['http', 'https']]))->validate($model->value)) {
 				$model->addError('value', Yii::t('p2m/cts', 'Enter a full http or https URL.'));
 			}

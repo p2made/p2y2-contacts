@@ -15,7 +15,7 @@ use yii\helpers\Html;
 use p2m\contacts\assets\ContactsAsset;
 use p2m\contacts\components\CategoryEditor;
 
-/** @var p2m\contacts\models\CtsCategory $model */
+/** @var p2m\contacts\models\ContactsCategory $model */
 ContactsAsset::register($this);
 $this->title = Yii::t('p2m/cts', 'Categories');
 $this->params['breadcrumbs'][] = ['label' => Yii::t('p2m/cts', 'Contacts'), 'url' => ['index']];

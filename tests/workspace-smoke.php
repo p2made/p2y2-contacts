@@ -10,9 +10,9 @@ $composer->addPsr4('p2m\\contacts\\', dirname(__DIR__));
 require dirname(__DIR__) . '/migrations/m261202_120000_create_contacts_tables.php';
 
 use p2m\contacts\components\ContactEditor;
-use p2m\contacts\models\CtsContact;
-use p2m\contacts\models\CtsContactNote;
-use p2m\contacts\models\CtsContactChannel;
+use p2m\contacts\models\ContactsContact;
+use p2m\contacts\models\ContactsContactNote;
+use p2m\contacts\models\ContactsContactChannel;
 use p2m\contacts\demo\DemoDataLoader;
 
 function expect(bool $condition, string $message): void {
@@ -73,7 +73,7 @@ foreach ($ids['contacts'] as $id) {
 $categoryPage = $app->runAction('contacts/categories');
 expect(str_contains($categoryPage, 'data-contacts-table'), 'Category listing failed.');
 expect(str_contains($app->runAction('contacts/categories', ['new' => 1]), 'category-editor'), 'Category create row failed.');
-$categoryClass = \p2m\contacts\models\CtsCategory::class;
+$categoryClass = \p2m\contacts\models\ContactsCategory::class;
 $categoryEditor = \p2m\contacts\components\CategoryEditor::class;
 $category = new $categoryClass();
 $category->loadDefaultValues();
@@ -108,31 +108,31 @@ expect($redirect instanceof \yii\web\Response && $redirect->statusCode === 302, 
 expect(str_contains($redirect->headers->get('Location'), 'contacts/view'), 'Wrong legacy redirect target.');
 try { $app->runAction('contacts/view', ['id' => 99999]); throw new \RuntimeException('Missing contact accepted.'); }
 catch (\yii\web\NotFoundHttpException $expected) {}
-$contact = CtsContact::findOne($ids['contacts']['sarah-example']);
+$contact = ContactsContact::findOne($ids['contacts']['sarah-example']);
 $editor = new ContactEditor($contact); $input = payload($editor);
 $input['contact']['display_name'] = 'Sarah Example Updated';
 $input['notes']['new-note'] = ['body' => 'A fictitious test note.'];
 expect($editor->save($input), 'Save failed: ' . implode('; ', $editor->errors));
-expect(CtsContact::findOne($contact->id)->display_name === 'Sarah Example Updated', 'Contact was not saved.');
-expect(CtsContactNote::find()->where(['contact_id' => $contact->id])->andWhere(['body' => 'A fictitious test note.'])->exists(), 'Note not added.');
-$editor = new ContactEditor(CtsContact::findOne($contact->id)); $input = payload($editor);
+expect(ContactsContact::findOne($contact->id)->display_name === 'Sarah Example Updated', 'Contact was not saved.');
+expect(ContactsContactNote::find()->where(['contact_id' => $contact->id])->andWhere(['body' => 'A fictitious test note.'])->exists(), 'Note not added.');
+$editor = new ContactEditor(ContactsContact::findOne($contact->id)); $input = payload($editor);
 $input['notes'][0]['_delete'] = '1';
 expect($editor->save($input), 'Explicit removal failed.');
-$stale = new ContactEditor(CtsContact::findOne($contact->id));
-$newer = new ContactEditor(CtsContact::findOne($contact->id)); $input = payload($newer);
+$stale = new ContactEditor(ContactsContact::findOne($contact->id));
+$newer = new ContactEditor(ContactsContact::findOne($contact->id)); $input = payload($newer);
 $input['contact']['notes'] = 'Newer edit'; expect($newer->save($input), 'Newer save failed.');
 expect(!$stale->save(payload($stale)), 'Stale edit was accepted.');
-$editor = new ContactEditor(CtsContact::findOne($contact->id)); $input = payload($editor);
+$editor = new ContactEditor(ContactsContact::findOne($contact->id)); $input = payload($editor);
 $input['contact']['display_name'] = 'Should roll back';
 $input['channels']['bad'] = ['channel_type_id' => $ids['channel_types']['website'], 'value' => 'javascript:alert(1)'];
 expect(!$editor->save($input), 'Invalid URL accepted.');
-expect(CtsContact::findOne($contact->id)->display_name === 'Sarah Example Updated', 'Failed save did not roll back contact.');
-$editor = new ContactEditor(CtsContact::findOne($contact->id)); $input = payload($editor);
-$alien = CtsContactChannel::find()->where(['<>', 'contact_id', $contact->id])->one();
+expect(ContactsContact::findOne($contact->id)->display_name === 'Sarah Example Updated', 'Failed save did not roll back contact.');
+$editor = new ContactEditor(ContactsContact::findOne($contact->id)); $input = payload($editor);
+$alien = ContactsContactChannel::find()->where(['<>', 'contact_id', $contact->id])->one();
 $input['channels'] = [['id' => $alien->id, '_delete' => '1']];
 expect(!$editor->save($input), 'Another contact’s child could be removed.');
-expect(CtsContactChannel::findOne($alien->id) !== null, 'Another contact’s child was deleted.');
-$new = new CtsContact(); $new->loadDefaultValues(); $editor = new ContactEditor($new);
+expect(ContactsContactChannel::findOne($alien->id) !== null, 'Another contact’s child was deleted.');
+$new = new ContactsContact(); $new->loadDefaultValues(); $editor = new ContactEditor($new);
 expect($editor->save(['contact' => ['display_name' => 'New Example', 'kind' => 'person', 'is_active' => '1'], 'channels' => [['channel_type_id' => $ids['channel_types']['email'], 'value' => 'new@example.test']]]), 'New aggregate failed: ' . implode('; ', $editor->errors));
 expect(!$new->isNewRecord && $new->created_at !== null, 'New contact/audit missing.');
 try { $app->runAction('contacts/save', ['id' => $contact->id]); throw new \RuntimeException('GET save allowed.'); }

@@ -33,7 +33,7 @@ $items = [
 	'languages' => ArrayHelper::map($lookups['languages'], 'id', 'name'),
 	'places' => $placeItems,
 	'categories' => ArrayHelper::map($lookups['categories'], 'id', 'name'),
-	'channel-types' => ArrayHelper::map($lookups['channel-types'], 'id', 'name'),
+	'channelTypes' => ArrayHelper::map($lookups['channelTypes'], 'id', 'name'),
 	'relationshipTypes' => ArrayHelper::map($lookups['relationshipTypes'], 'id', 'name'),
 	'contacts' => ArrayHelper::map(
 		array_filter($lookups['contacts'],

@@ -2,26 +2,13 @@
 /** Optional development preview. Merge only when the contacts preview is selected. */
 $root = dirname(__DIR__);
 $controllerMap = ['site' => [
-	'class' => \p2m\contacts\controllers\CtsSiteController::class,
+	'class' => \p2m\contacts\controllers\ContactsSiteController::class,
 	'viewPath' => $root . '/views/site',
 ]];
 $controllerMap['contacts'] = [
-	'class' => \p2m\contacts\controllers\CtsContactsPreviewController::class,
+	'class' => \p2m\contacts\controllers\ContactsPreviewController::class,
 	'viewPath' => $root . '/views/contacts',
 ];
-foreach ([
-	'contact' => 'Contact', 'language' => 'Language', 'place' => 'Place',
-	'channel-type' => 'ChannelType', 'contact-channel' => 'ContactChannel',
-	'contact-name' => 'ContactName', 'contact-address' => 'ContactAddress',
-	'category' => 'Category', 'contact-category' => 'ContactCategory',
-	'relationship-type' => 'RelationshipType',
-	'contact-relationship' => 'ContactRelationship', 'contact-note' => 'ContactNote',
-] as $id => $suffix) {
-	$controllerMap[$id] = [
-		'class' => 'p2m\\contacts\\controllers\\Cts' . $suffix . 'Controller',
-		'viewPath' => $root . '/views/' . lcfirst($suffix),
-	];
-}
 return [
 	'name' => 'P2 Contacts',
 	'aliases' => ['@p2mCts' => $root],

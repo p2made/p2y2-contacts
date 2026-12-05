@@ -1,16 +1,27 @@
 <?php
+/**
+ * controllers/ContactsController.php
+ *
+ * @author Pedro Plowman
+ * @copyright Copyright &copy; Pedro Plowman, 2026
+ * @link https://github.com/p2made
+ * @license MIT
+ *
+ * @package p2made/p2y2-contacts
+ * @class \p2m\contacts\controllers\ContactsController
+ */
 
 namespace p2m\contacts\controllers;
 
 use Yii;
 use p2m\contacts\components\ContactEditor;
-use p2m\contacts\models\CtsContact;
-use p2m\contacts\models\CtsLanguage;
-use p2m\contacts\models\CtsPlace;
-use p2m\contacts\models\CtsCategory;
-use p2m\contacts\models\CtsChannelType;
-use p2m\contacts\models\CtsRelationshipType;
-use p2m\contacts\models\CtsContactRelationship;
+use p2m\contacts\models\ContactsContact;
+use p2m\contacts\models\ContactsLanguage;
+use p2m\contacts\models\ContactsPlace;
+use p2m\contacts\models\ContactsCategory;
+use p2m\contacts\models\ContactsChannelType;
+use p2m\contacts\models\ContactsRelationshipType;
+use p2m\contacts\models\ContactsContactRelationship;
 use yii\web\Controller;
 use yii\web\ForbiddenHttpException;
 use yii\web\NotFoundHttpException;
@@ -67,14 +78,14 @@ class ContactsController extends Controller
 
 	public function actionCreate()
 	{
-		$contact = new CtsContact();
+		$contact = new ContactsContact();
 		$contact->loadDefaultValues();
 		return $this->workspace(new ContactEditor($contact), true);
 	}
 
 	public function actionCategories($id = null, $new = false)
 	{
-		$model = $id === null ? new CtsCategory() : $this->findCategory($id);
+		$model = $id === null ? new ContactsCategory() : $this->findCategory($id);
 		if ($model->isNewRecord) {
 			$model->loadDefaultValues();
 		}
@@ -183,7 +194,7 @@ class ContactsController extends Controller
 
 	public function actionCategorySave($id = null)
 	{
-		$model = $id === null ? new CtsCategory() : $this->findCategory($id);
+		$model = $id === null ? new ContactsCategory() : $this->findCategory($id);
 		if ($model->isNewRecord) {
 			$model->loadDefaultValues();
 		}
@@ -195,16 +206,16 @@ class ContactsController extends Controller
 		return $this->writeCategory($this->findCategory($id), true);
 	}
 
-	private function findCategory($id): CtsCategory
+	private function findCategory($id): ContactsCategory
 	{
-		$model = is_scalar($id) && ctype_digit((string) $id) ? CtsCategory::findOne($id) : null;
+		$model = is_scalar($id) && ctype_digit((string) $id) ? ContactsCategory::findOne($id) : null;
 		if (!$model) {
 			throw new NotFoundHttpException();
 		}
 		return $model;
 	}
 
-	private function writeCategory(CtsCategory $model, bool $delete)
+	private function writeCategory(ContactsCategory $model, bool $delete)
 	{
 		$input = $this->request->post('Category', []);
 		if (!is_array($input)) {
@@ -217,9 +228,9 @@ class ContactsController extends Controller
 		return $this->categoryList($model, true);
 	}
 
-	private function categoryList(CtsCategory $model, bool $editing): string
+	private function categoryList(ContactsCategory $model, bool $editing): string
 	{
-		$categories = CtsCategory::find()->orderBy(['sort_order' => SORT_ASC, 'name' => SORT_ASC])->all();
+		$categories = ContactsCategory::find()->orderBy(['sort_order' => SORT_ASC, 'name' => SORT_ASC])->all();
 		$revision = \p2m\contacts\components\CategoryEditor::revision($model);
 		if ($this->request->isPost) {
 			$posted = $this->request->post('Category', []);
@@ -230,7 +241,7 @@ class ContactsController extends Controller
 
 	public function actionSave($id = null)
 	{
-		$contact = $id === null ? new CtsContact() : $this->findContact($id);
+		$contact = $id === null ? new ContactsContact() : $this->findContact($id);
 		if ($contact->isNewRecord) {
 			$contact->loadDefaultValues();
 		}
@@ -246,9 +257,9 @@ class ContactsController extends Controller
 		return $this->workspace($editor, true);
 	}
 
-	private function findContact($id): CtsContact
+	private function findContact($id): ContactsContact
 	{
-		$contact = is_scalar($id) && ctype_digit((string) $id) ? CtsContact::findOne($id) : null;
+		$contact = is_scalar($id) && ctype_digit((string) $id) ? ContactsContact::findOne($id) : null;
 		if (!$contact) {
 			throw new NotFoundHttpException(Yii::t('p2m/cts', 'The requested contact does not exist.'));
 		}
@@ -257,16 +268,16 @@ class ContactsController extends Controller
 
 	private function workspace(?ContactEditor $editor, bool $editing): string
 	{
-		$contacts = CtsContact::find()->with(['primaryLanguage', 'place', 'categories'])->orderBy(['display_name' => SORT_ASC, 'id' => SORT_ASC])->all();
+		$contacts = ContactsContact::find()->with(['primaryLanguage', 'place', 'categories'])->orderBy(['display_name' => SORT_ASC, 'id' => SORT_ASC])->all();
 		$lookups = [
-			'languages' => CtsLanguage::find()->orderBy(['name' => SORT_ASC])->all(),
-			'places' => CtsPlace::find()->orderBy(['name' => SORT_ASC])->all(),
-			'categories' => CtsCategory::find()->orderBy(['name' => SORT_ASC])->all(),
-			'channelTypes' => CtsChannelType::find()->orderBy(['sort_order' => SORT_ASC, 'name' => SORT_ASC])->all(),
-			'relationshipTypes' => CtsRelationshipType::find()->orderBy(['name' => SORT_ASC])->all(),
+			'languages' => ContactsLanguage::find()->orderBy(['name' => SORT_ASC])->all(),
+			'places' => ContactsPlace::find()->orderBy(['name' => SORT_ASC])->all(),
+			'categories' => ContactsCategory::find()->orderBy(['name' => SORT_ASC])->all(),
+			'channelTypes' => ContactsChannelType::find()->orderBy(['sort_order' => SORT_ASC, 'name' => SORT_ASC])->all(),
+			'relationshipTypes' => ContactsRelationshipType::find()->orderBy(['name' => SORT_ASC])->all(),
 			'contacts' => $contacts,
 		];
-		$incoming = $editor && !$editor->contact->isNewRecord ? CtsContactRelationship::find()
+		$incoming = $editor && !$editor->contact->isNewRecord ? ContactsContactRelationship::find()
 			->where(['related_contact_id' => $editor->contact->id])->with(['contact', 'relationshipType'])->all() : [];
 		$routes = [];
 		foreach (['index', 'view', 'edit', 'create', 'save'] as $action) {
