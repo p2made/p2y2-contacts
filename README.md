@@ -1,16 +1,10 @@
 # 👥 p2y2-contacts
 
-A customisable contacts manager for Yii2. Early development: the data structure,
-migration, starter models and development-preview CRUD are available. Complete
-business validation and production authorization are not yet supplied.
+A customisable contacts manager for Yii2. Early development: the data structure, migration, starter models and development-preview CRUD are available. Complete business validation and production authorization are not yet supplied.
 
-See [🗂️ the data dictionary](docs/data.md) for tables, extension boundaries,
-ISO prerequisites, migration commands and Gii guidance. UI message category:
-`p2m/cts`.
+See [🗂️ the data dictionary](docs/data.md) for tables, extension boundaries, ISO prerequisites, migration commands and Gii guidance. UI message category: `p2m/cts`.
 
-See [🎭 demo data and loading](docs/demo.md) for the optional fictitious dataset,
-development-only console loader and isolated safeguard tests. Installation never
-loads demo contacts automatically.
+See [🎭 demo data and loading](docs/demo.md) for the optional fictitious dataset, development-only console loader and isolated safeguard tests. Installation never loads demo contacts automatically.
 
 ## 📦 Installation
 
@@ -24,8 +18,6 @@ From the Yii application directory, run:
 ```sh
 composer require p2made/p2y2-contacts dev-0.1-dev
 ```
-
-
 
 Alternatively, add the package to the `require` section of `composer.json`:
 
@@ -62,29 +54,17 @@ CTS_TEST_AUTOLOAD=/absolute/path/to/application/vendor/autoload.php \
 php tests/migration-smoke.php
 ```
 
-The test uses only new in-memory SQLite databases, with fictitious contacts. It
-does not load application configuration or touch a configured site database.
-MySQL execution must be verified separately on a disposable development database.
+The test uses only new in-memory SQLite databases, with fictitious contacts. It does not load application configuration or touch a configured site database. MySQL execution must be verified separately on a disposable development database.
 
 ## 🔎 Development preview
 
-The integrated [👥 contacts workspace](docs/ui.md) is at `/contacts`: a searchable
-directory and contact card with repeatable editing. See that guide for explicit
-host view-copy configuration, access control, save safeguards and current limits.
+The integrated [👥 contacts workspace](docs/ui.md) is at `/contacts`: a searchable directory and contact card with repeatable editing. See that guide for explicit host view-copy configuration, access control, save safeguards and current limits.
 
-Merge `config/contacts.php` into a **development** web application's configuration
-when selecting the contacts preview. It maps the package controllers and views,
-uses a package-owned Bootstrap 5 layout and registers `p2m/cts` messages. It replaces
-the host's `site` controller and disables the host theme for that preview.
+Merge `config/contacts.php` into a **development** web application's configuration when selecting the contacts preview. It maps the package controllers and views, uses a package-owned Bootstrap 5 layout and registers `p2m/cts` messages. It replaces the host's `site` controller and disables the host theme for that preview.
 
-Open `/contacts` for links to all twelve CRUD sections. Controller routes include
-`/contact/index`, `/contact-channel/index`, `/language/index` and `/place/index`.
-The host's usual pretty-URL rewrite setup is required. No demo records are imported.
+Open `/contacts` for links to all twelve CRUD sections. Controller routes include `/contact/index`, `/contact-channel/index`, `/language/index` and `/place/index`. The host's usual pretty-URL rewrite setup is required. No demo records are imported.
 
-Every preview controller rejects requests unless `YII_ENV_DEV` is true. That is
-not an authentication system: keep the development site private. Production hosts
-must implement explicit access control rather than enabling this preview there.
-Generated forms still accept raw foreign-key IDs and audit values.
+Every preview controller rejects requests unless `YII_ENV_DEV` is true. That is not an authentication system: keep the development site private. Production hosts must implement explicit access control rather than enabling this preview there. Generated forms still accept raw foreign-key IDs and audit values.
 
 Additional isolated checks (same `CTS_TEST_AUTOLOAD` environment variable):
 
@@ -93,9 +73,7 @@ php tests/preview-smoke.php
 php tests/preview-smoke.php --production
 ```
 
-These render 25 pages with an empty in-memory database, test twelve missing-record
-paths and ISO lookup validation, and check that production denies all preview
-controllers. They do not test browser JavaScript, MySQL or production permissions.
+These render 25 pages with an empty in-memory database, test twelve missing-record paths and ISO lookup validation, and check that production denies all preview controllers. They do not test browser JavaScript, MySQL or production permissions.
 
 ## ☕️ Buy me a coffee
 
@@ -108,5 +86,6 @@ Over the years, I’ve had lovely messages from people using my work in projects
 ## 📜 Version history
 
 * **2026-12-02** - 0.1-dev
-	-
+	- Contacts browser, viewer, and editor.
+	- Browsers and editors for validation lists.
 
