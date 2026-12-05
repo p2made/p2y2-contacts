@@ -45,6 +45,18 @@ php yii migrate --migrationPath=@vendor/p2made/p2y2-contacts/migrations
 
 Both packages must use the same database connection and table prefix. Yii skips migrations already recorded as applied, so the ISO command can safely be repeated.
 
+For production copy the `contacts` folder from `views/` to your chosen location in your Yii app, and add this to your Yii config:
+
+```php
+    'controllerMap' => [
+        'contacts' => [
+            'class' => \p2m\contacts\controllers\ContactsController::class,
+            'viewPath' => '@app/views/contacts', // Or the developer's chosen directory.
+            'permission' => 'manageContacts',
+        ],
+    ],
+```
+
 ## 🧪 Migration smoke test
 
 Run with PHP, PDO SQLite and an existing Yii2 application's Composer dependencies:

@@ -1,4 +1,15 @@
 <?php
+/**
+ * views/categories.php
+ *
+ * @author Pedro Plowman
+ * @copyright Copyright &copy; Pedro Plowman, 2026
+ * @link https://github.com/p2made
+ * @license MIT
+ *
+ * @package p2made/p2y2-contacts
+ */
+
 /** Category validation list; copy with the rest of views/contacts. */
 use yii\helpers\Html;
 use p2m\contacts\assets\ContactsAsset;

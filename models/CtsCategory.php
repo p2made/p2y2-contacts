@@ -6,6 +6,9 @@
  * @copyright Copyright &copy; Pedro Plowman, 2026
  * @link https://github.com/p2made
  * @license MIT
+ *
+ * @package p2made/p2y2-contacts
+ * @class \p2m\contacts\models\CtsCategory
  */
 
 namespace p2m\contacts\models;
