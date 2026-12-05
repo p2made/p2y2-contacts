@@ -16,13 +16,13 @@ Composer automatically installs the following dependencies:
 From the Yii application directory, run:
 
 ```sh
-composer require p2made/p2y2-contacts dev-0.1-dev
+composer require p2made/p2y2-contacts dev-main
 ```
 
 Alternatively, add the package to the `require` section of `composer.json`:
 
 ```json
-        "p2made/p2y2-contacts": "dev-0.1-dev"
+        "p2made/p2y2-contacts": "dev-main"
 ```
 
 Then run:
