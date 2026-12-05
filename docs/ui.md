@@ -116,3 +116,57 @@ it for large address books. It is not yet a virtualised desktop-app clone. ISO
 codes on alternative names remain optional text inputs, and lookups are maintained
 through the existing separate CRUD screens. Host-specific fields, consent/public
 publication controls and Steppe West qualification are not part of this view.
+
+## 📋 Validation lists
+
+The shared `_validationLists.php` footer links to categories, channel types,
+languages and places. The latter three use their named wrapper views and the
+shared `_lookupList.php` row editor. All four are ready for local testing.
+
+`contacts/categories` uses Simple DataTables for browsing. Edit opens a row
+form on the same page; Add opens a new row. Save and Cancel are explicit.
+Sorting/search enhancement is suspended during editing so form controls stay
+stable. This is application-managed row editing, not the library demo's
+double-click cell editor. It also works without JavaScript.
+
+`category-save` and `category-delete` accept POST only, retain Yii CSRF and the
+controller's normal permission gate, whitelist fields and check a revision
+fingerprint. Failed validation retains submitted values. Used categories cannot
+be deleted; deactivate them instead. Unused deletion asks for confirmation when
+JavaScript is enabled. Existing contact assignments are retained on deactivation.
+
+These operations use transactions and MySQL row locks. As with the contact
+editor, other writers (including the old Gii CRUD) must honour the same locking
+protocol; without database foreign keys, a reference check is not a universal
+concurrency guarantee against unrelated writers.
+
+### 🌍 Languages, places and channel types
+
+These lists use the same explicit row Save/Cancel pattern and POST-only writes
+(`lookup-save` / `lookup-delete`). Model validation, allowed-field filtering,
+revision checks and the controller permission gate apply to each list.
+
+* Languages offer kind and ISO language selectors. Family and unresolved entries
+  cannot carry ISO language codes. A specific language may leave its code blank.
+* Places offer kind, parent and ISO country selectors. Parent labels include
+  ancestors. Cycles and inconsistent country codes are rejected, including
+  descendant conflicts caused by editing an ancestor. Place writes lock the
+  hierarchy on MySQL to serialise participating hierarchy editors.
+* Channel types offer URL/email/phone/handle/text choices. A kind change is
+  rejected when existing methods would fail the new format validation.
+* Deletion checks primary-language use, channel use, place children, contacts and
+  addresses. Deactivation retains those references.
+
+ISO data is read through the public `p2y2-iso-tables` API; these editors never
+modify ISO reference tables. Selectors currently load the full choice lists;
+searchable remote selectors remain a future improvement for larger datasets.
+
+Run the expanded isolated tests from the application directory:
+
+```sh
+CTS_TEST_AUTOLOAD=./vendor/autoload.php \
+php ./vendor/p2made/p2y2-contacts/tests/lookup-smoke.php
+```
+
+This runs the contact/category tests first, then exercises the three additional
+lists, semantic constraints and controller save/retry paths in SQLite memory.

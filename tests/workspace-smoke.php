@@ -70,6 +70,37 @@ foreach ($ids['contacts'] as $id) {
 	expect(str_contains($edit, 'data-contact-editor') && !str_contains($edit, 'data-contacts-table'), 'Standalone edit form failed.');
 	expect(substr_count($card, '<h1') === 1 && substr_count($edit, '<h1') === 1, 'Expected one page heading.');
 }
+$categoryPage = $app->runAction('contacts/categories');
+expect(str_contains($categoryPage, 'data-contacts-table'), 'Category listing failed.');
+expect(str_contains($app->runAction('contacts/categories', ['new' => 1]), 'category-editor'), 'Category create row failed.');
+$categoryClass = \p2m\contacts\models\CtsCategory::class;
+$categoryEditor = \p2m\contacts\components\CategoryEditor::class;
+$category = new $categoryClass();
+$category->loadDefaultValues();
+expect($categoryEditor::write($category, ['code' => 'test-category', 'name' => 'Test Category', 'is_active' => 1]), 'Category create failed.');
+$categoryId = $category->id;
+$revision = $categoryEditor::revision($category);
+expect(!$categoryEditor::write($category, ['revision' => $revision, 'name' => '', 'is_active' => 7]), 'Invalid category accepted.');
+$category = $categoryClass::findOne($categoryId);
+$savedCategory = $categoryEditor::write($category, ['revision' => $revision, 'name' => 'Updated category', 'id' => 999]);
+expect($savedCategory, 'Category edit failed: ' . json_encode($category->errors));
+expect($category->id === $categoryId, 'Category ID was mass assigned.');
+expect(!$categoryEditor::write($category, ['revision' => $revision, 'name' => 'Stale']), 'Stale category accepted.');
+$category = $categoryClass::findOne($categoryId);
+expect($categoryEditor::write($category, ['revision' => $categoryEditor::revision($category)], true), 'Unused category delete failed.');
+$inactive = new $categoryClass(); $inactive->loadDefaultValues();
+expect($categoryEditor::write($inactive, ['code' => 'inactive-test', 'name' => 'Inactive', 'is_active' => 0]), 'Inactive create failed.');
+$inactiveRevision = $categoryEditor::revision($inactive);
+$inactive = $categoryClass::findOne($inactive->id);
+expect($categoryEditor::write($inactive, ['revision' => $inactiveRevision, 'name' => 'Still inactive']), 'Inactive revision failed.');
+$used = $categoryClass::findOne($ids['categories']['client']);
+expect(!$categoryEditor::write($used, ['revision' => $categoryEditor::revision($used)], true), 'Used category deleted.');
+$duplicate = new $categoryClass(); $duplicate->loadDefaultValues();
+expect(!$categoryEditor::write($duplicate, ['code' => $used->code, 'name' => 'Duplicate']), 'Duplicate category code accepted.');
+foreach (['category-save', 'category-delete'] as $action) {
+	try { $app->runAction('contacts/' . $action, ['id' => $used->id]); throw new \RuntimeException('GET category write allowed.'); }
+	catch (\yii\web\MethodNotAllowedHttpException $expected) {}
+}
 $directory = $app->runAction('contacts/index');
 expect(str_contains($directory, 'contacts/view') && !str_contains($directory, '<article class="card">'), 'Directory links/card separation failed.');
 $redirect = $app->runAction('contacts/index', ['id' => $ids['contacts']['sarah-example']]);
@@ -108,6 +139,8 @@ try { $app->runAction('contacts/save', ['id' => $contact->id]); throw new \Runti
 catch (\yii\web\MethodNotAllowedHttpException $expected) {}
 $productionController = new \p2m\contacts\controllers\ContactsController('production-contacts', $app);
 try { $productionController->runAction('index'); throw new \RuntimeException('Guest production access allowed.'); }
+catch (\yii\web\ForbiddenHttpException $expected) {}
+try { $productionController->runAction('categories'); throw new \RuntimeException('Guest category access allowed.'); }
 catch (\yii\web\ForbiddenHttpException $expected) {}
 expect($db->createCommand('PRAGMA foreign_key_check')->queryAll() === [], 'Foreign key violation.');
 echo "PASS: empty/new workspace, 50 populated pages, aggregate edits, explicit removal, ownership, rollback, stale edits, audit and access/verb safeguards.\n";

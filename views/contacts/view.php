@@ -51,3 +51,4 @@ $kinds = [
 		</div>
 	</div>
 </div>
+<?= $this->render('_validationLists') ?>

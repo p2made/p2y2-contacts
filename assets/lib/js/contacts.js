@@ -1,7 +1,25 @@
 /* Contacts workspace: progressive enhancement, no framework or theme overrides. */
 (() => {
     'use strict';
+    document.addEventListener('submit', event => {
+        const form = event.target.closest('[data-category-delete]');
+        if (form && !window.confirm(form.dataset.categoryDelete)) event.preventDefault();
+    });
     document.querySelectorAll('[data-contacts-workspace]').forEach(root => {
+        const categoryForm = root.querySelector('#category-editor, #lookup-editor');
+        if (categoryForm) {
+            let changed = categoryForm.dataset.initialDirty === '1';
+            root.addEventListener('input', event => {
+                if (event.target.form === categoryForm) changed = true;
+            });
+            root.addEventListener('change', event => {
+                if (event.target.form === categoryForm) changed = true;
+            });
+            categoryForm.addEventListener('submit', () => { changed = false; });
+            window.addEventListener('beforeunload', event => {
+                if (changed) { event.preventDefault(); event.returnValue = ''; }
+            });
+        }
         const table = root.querySelector('[data-contacts-table]');
         if (table && table.tBodies[0]?.rows.length && window.simpleDatatables) {
             const options = JSON.parse(table.dataset.options || '{}');

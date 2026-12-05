@@ -102,3 +102,4 @@ $kinds = ['person' => Yii::t('p2m/cts', 'Person'), 'organisation' => Yii::t('p2m
 		</div>
 	</div>
 </div>
+<?= $this->render('_validationLists') ?>
