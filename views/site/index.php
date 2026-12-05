@@ -3,6 +3,7 @@ use yii\helpers\Html;
 /** @var \yii\web\View $this */
 $this->title = Yii::t('p2m/cts', 'Contacts development preview');
 $sections = [
+	'contacts' => Yii::t('p2m/cts', 'Contacts workspace'),
 	'contact' => Yii::t('p2m/cts', 'Contacts'),
 	'contact-channel' => Yii::t('p2m/cts', 'Contact channels'),
 	'contact-name' => Yii::t('p2m/cts', 'Contact names'),

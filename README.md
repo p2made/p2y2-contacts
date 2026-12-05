@@ -68,6 +68,10 @@ MySQL execution must be verified separately on a disposable development database
 
 ## 🔎 Development preview
 
+The integrated [👥 contacts workspace](docs/ui.md) is at `/contacts`: a searchable
+directory and contact card with repeatable editing. See that guide for explicit
+host view-copy configuration, access control, save safeguards and current limits.
+
 Merge `config/contacts.php` into a **development** web application's configuration
 when selecting the contacts preview. It maps the package controllers and views,
 uses a package-owned Bootstrap 5 layout and registers `p2m/cts` messages. It replaces

@@ -5,6 +5,10 @@ $controllerMap = ['site' => [
 	'class' => \p2m\contacts\controllers\CtsSiteController::class,
 	'viewPath' => $root . '/views/site',
 ]];
+$controllerMap['contacts'] = [
+	'class' => \p2m\contacts\controllers\CtsContactsPreviewController::class,
+	'viewPath' => $root . '/views/contacts',
+];
 foreach ([
 	'contact' => 'Contact', 'language' => 'Language', 'place' => 'Place',
 	'channel-type' => 'ChannelType', 'contact-channel' => 'ContactChannel',
@@ -28,7 +32,7 @@ return [
 			'class' => \yii\web\UrlManager::class,
 			'enablePrettyUrl' => true, 'showScriptName' => false,
 			'enableStrictParsing' => false,
-			'rules' => ['contacts' => 'site/index'],
+			'rules' => ['contacts' => 'contacts/index'],
 		],
 		'view' => ['theme' => null],
 		'i18n' => ['translations' => [

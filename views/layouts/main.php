@@ -23,7 +23,7 @@ $this->beginPage();
 <nav class="navbar navbar-dark bg-dark mb-4">
 	<div class="container">
 		<?= Html::a(Html::encode(Yii::$app->name), ['/site/index'], ['class' => 'navbar-brand']) ?>
-		<?= Html::a(Yii::t('p2m/cts', 'Contacts'), ['/contact/index'], ['class' => 'btn btn-outline-light']) ?>
+		<?= Html::a(Yii::t('p2m/cts', 'Contacts'), ['/contacts/index'], ['class' => 'btn btn-outline-light']) ?>
 	</div>
 </nav>
 <main class="container pb-5">
