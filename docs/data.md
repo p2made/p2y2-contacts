@@ -132,7 +132,7 @@ Foreign keys protect references. Contact-owned names, channels, addresses, categ
 
 The schema alone does **not** implement access control, ownership isolation, publication, consent, encryption, audit behaviours, HTML sanitization or workflow. Treat all contacts as private until the host explicitly authorizes publication. There is no `is_public` switch that publishes whole records. Public output needs an allowlist of approved fields, especially for channels and notes. Audit actor columns are not ownership/access-control columns. Do not expose unprotected Gii CRUD on a public site.
 
-CHECK constraints validate enumerated keywords, self-links and date ordering on engines that enforce CHECK. Future models must also validate trimmed nonempty names/values, booleans, cycles, country consistency, ISO choices, channel syntax and duplicate relationships. Gii-generated rules are a starting point, not all these business rules. Older MySQL releases may ignore CHECK constraints.
+CHECK constraints validate enumerated keywords, self-links and date ordering on engines that enforce CHECK. The integrated editors add application validation for names/values, booleans, cycles, country consistency, ISO choices and channel syntax. Duplicate relationship policy and symmetric endpoint canonicalisation remain future work. Generated ActiveRecord rules alone do not implement all these business rules. Older MySQL releases may ignore CHECK constraints.
 
 ## 🧩 Application extensions and Steppe West migration
 
@@ -151,11 +151,11 @@ php yii migrate --migrationPath=@vendor/p2made/p2y2-contacts/migrations
 
 Confirm the database target and take a backup first. The contacts migration checks for required ISO tables and refuses to replace existing contacts tables. MySQL DDL can commit implicitly: `safeUp()` does not guarantee rollback of a partly failed schema change. Investigate failures rather than rerunning or dropping blindly.
 
-After reviewing this schema and applying the migrations, generate starter models for `<prefix>cts_*` in `p2m\contacts\models` (or generate base models separately if following the host's base/subclass pattern). Enable Gii's i18n generation with message category **`p2m/cts`**. Starter package CRUD now has an optional development configuration in `config/contacts.php`; see the README for activation. The generated forms still use raw IDs, not friendly relation dropdowns. Composite-key junction CRUD and production integration need manual review.
+The package already supplies `Contacts*` models and integrated views. If regenerating base code for development, use `<prefix>cts_*` tables and message category **`p2m/cts`**, review all changes, and preserve custom validators and relations. The optional `config/contacts.php` enables the integrated development preview; see the README for activation. Retired Gii views are reference material under `z_gitignore/views/`, not part of the shipped UI.
 
 ### 🛡️ Validation is layered
 
-Yii validators give useful field errors before a write. Database foreign keys, unique keys, required columns and CHECK constraints remain the final protection for all writers, including imports and direct SQL. One does not replace the other. Generated models do not yet implement every rule described in this dictionary. In particular, place cycles/country consistency, kind-specific constraints, relationship dates, channel syntax and audit behaviours require further work. Until then, invalid generated-form submissions can still raise database errors.
+Yii validators give useful field errors before a write. Database foreign keys, unique keys, required columns and CHECK constraints remain the final protection for all writers, including imports and direct SQL. One does not replace the other. `ContactEditor`, `CategoryEditor` and `LookupEditor` supplement model validation with the integrated UI's business rules and transactional writes. Audit metadata is assigned by `ContactEditor`, not by a database default or global model behaviour. Direct ActiveRecord writes and future imports must use equivalent validation and audit handling; bypassing these services does not inherit their guarantees.
 
 ISO existence validators use the dependency's public read-only lookup API. Its models are not ActiveRecords: the `iso6393`, `countryCode` and `languageCode` getters return ISO records directly, not ActiveQuery relations. Do not use `with()` or `joinWith()` for these getters. Normal contacts-to-contacts relations remain standard ActiveRecord relations.
 

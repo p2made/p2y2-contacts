@@ -97,6 +97,13 @@ class LookupEditor
 			}
 			$transaction->rollBack();
 			return false;
+		} catch (\yii\db\IntegrityException $error) {
+			if ($transaction->isActive) {
+				$transaction->rollBack();
+			}
+			Yii::warning($error, 'p2m/cts');
+			$model->addError('name', Yii::t('p2m/cts', 'The database rejected this change. The record may now be in use or a unique value may already exist. Reload and try again.'));
+			return false;
 		} catch (\Throwable $error) {
 			$transaction->rollBack();
 			throw $error;

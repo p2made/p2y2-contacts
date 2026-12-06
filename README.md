@@ -1,12 +1,14 @@
 # 👥 p2y2-contacts
 
-A customisable contacts manager for Yii2. Early development: the data structure, migration, starter models and development-preview CRUD are available. Complete business validation and production authorization are not yet supplied.
+A customisable contacts manager for Yii2, with a contact directory, viewer/editor and validation-list management. This is an early-development foundation, not a complete sales CRM. The host supplies authentication and assigns the configured management permission; tenant-specific access policies and workflow remain application responsibilities.
 
 See [🗂️ the data dictionary](docs/data.md) for tables, extension boundaries, ISO prerequisites, migration commands and Gii guidance. UI message category: `p2m/cts`.
 
 See [🎭 demo data and loading](docs/demo.md) for the optional fictitious dataset, development-only console loader and isolated safeguard tests. Installation never loads demo contacts automatically.
 
 ## 📦 Installation
+
+Requires PHP 8.0 or newer and a Yii2 application. PHP 8.0 is the code's minimum, not a recommendation to deploy an unsupported PHP release.
 
 Composer automatically installs the following dependencies:
 
@@ -57,6 +59,8 @@ For production copy the `contacts` folder from `views/` to your chosen location 
     ],
 ```
 
+This is host application configuration, not an edit to the package controller. No additional params entry is needed. Keep the host's layout, register the `manageContacts` permission and configure the `p2m/cts` message source as described in [🧩 host integration](docs/ui.md#-host-application-configuration). Do not merge the development preview configuration in production.
+
 ## 🧪 Migration smoke test
 
 Run with PHP, PDO SQLite and an existing Yii2 application's Composer dependencies:
@@ -76,7 +80,7 @@ Merge `config/contacts.php` into a **development** web application's configurati
 
 Open `/contacts` for the contacts workspace and its validation-list footer. Routes include `/contacts/categories`, `/contacts/channel-types`, `/contacts/languages` and `/contacts/places`. The preview landing page is `/site/index`. The host's usual pretty-URL rewrite setup is required. No demo records are imported.
 
-Every preview controller rejects requests unless `YII_ENV_DEV` is true. That is not an authentication system: keep the development site private. Production hosts must implement explicit access control rather than enabling this preview there. Generated forms still accept raw foreign-key IDs and audit values.
+Every preview controller rejects requests unless `YII_ENV_DEV` is true. That is not an authentication system: keep the development site private. Production hosts use `ContactsController`, which denies guests and users without the configured permission. The integrated editor whitelists submitted fields and assigns audit metadata on save; the retired Gii forms are not exposed by this configuration.
 
 Additional isolated checks (same `CTS_TEST_AUTOLOAD` environment variable):
 
