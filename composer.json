@@ -1,10 +1,11 @@
 {
 	"name": "p2made/p2y2-contacts",
-	"description": "Contacts management in Yii2",
+	"description": "Customisable contact management for Yii2, with people, organisations, contact methods, relationships and a Bootstrap 5 interface.",
 	"type": "yii2-extension",
 	"keywords": [
-		"yii2", "yii", "extension", "PHP",
-		"asset", "bundle", "widget"
+		 "yii2", "yii2-extension", "bootstrap5",
+		 "contacts", "CRM", "contact-management",  "address-book",
+		 "people", "organisations", "relationships"
 	],
 	"license": "MIT",
 	"authors": [
@@ -21,7 +22,9 @@
 	"minimum-stability": "dev",
 	"prefer-stable" : true,
 	"require": {
-		"p2made/p2y2-things": "dev-5.0-dev"
+		"php": ">=8.0",
+		"p2made/p2y2-things": "dev-5.0-dev",
+		"p2made/p2y2-iso-tables": "dev-main"
 	},
 	"autoload": {
 		"psr-4": {
