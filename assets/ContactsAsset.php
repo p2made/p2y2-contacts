@@ -19,7 +19,7 @@ class ContactsAsset extends \yii\web\AssetBundle
 	public $sourcePath = __DIR__ . '/lib';
 
 	public $js = [
-		'js/contacts.js',
+		'js/contacts.min.js',
 	];
 
 	public $depends = [
